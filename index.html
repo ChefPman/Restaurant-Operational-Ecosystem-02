@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Restaurant Organization System - Trilingual Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE DESIGN */
+        * { box-sizing: border-box; }
+        body { background-color: #f1f5f9; margin: 0; padding: 20px 0; display: grid; place-items: center; gap: 30px; font-family: 'Poppins', 'Sarabun', 'Noto Sans JP', sans-serif; }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a2a3a;
+            margin-bottom: 20px;
+            border-left: 12px solid #2e4d68;
+            padding-left: 20px;
+            text-transform: uppercase;
+        }
+
+        /* 3-COLUMN ECOSYSTEM LAYOUT */
+        .ecosystem-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            gap: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .column-header {
+            text-align: center;
+            padding: 10px;
+            background: #1e293b;
+            color: white;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .column-header h3 { margin: 0; font-size: 20px; font-weight: 600; }
+        .column-header p { margin: 0; font-size: 14px; opacity: 0.8; }
+
+        .tier-stack { display: flex; flex-direction: column; gap: 12px; }
+
+        /* NODE STYLING */
+        .node {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .node-l6 { border-top: 6px solid #1e293b; background: #f8fafc; }
+        .node-office { border-left: 6px solid #64748b; }
+        .node-ck { border-left: 6px solid #ef4444; }
+        .node-branch { border-left: 6px solid #3b82f6; }
+        .node-outsource { border: 2px dashed #f59e0b; border-left: 6px dashed #f59e0b; background: #fffdf5; }
+        .node-future { border: 2px dashed #cbd5e1; border-left: 6px dashed #cbd5e1; background: #fcfcfc; opacity: 0.6; }
+
+        /* TYPOGRAPHY */
+        .lang-en { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; display: block; }
+        .lang-th { font-size: 18px; font-weight: 700; color: #1e293b; display: block; margin-top: 2px; }
+        .lang-jp { font-size: 15px; font-weight: 500; color: #475569; display: block; margin-bottom: 5px; }
+        
+        .node-details {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 6px;
+        }
+
+        .salary-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #2e4d68;
+            background: #eef2ff;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .level-badge {
+            font-size: 10px;
+            background: #1e293b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* TABLES */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+        table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 10px; }
+        th { background: #1e293b; color: white; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        tr:nth-child(even) { background: #f8fafc; }
+
+        /* ANALYSIS CARDS */
+        .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+        .analysis-card { padding: 30px; border-radius: 12px; }
+        .card-pros { background: #f0fdf4; border-left: 10px solid #22c55e; }
+        .card-cons { background: #fef2f2; border-left: 10px solid #ef4444; }
+
+        /* SECURITY GRID */
+        .security-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-top: 20px; }
+        .feature-item { display: flex; gap: 20px; margin-bottom: 25px; align-items: flex-start; }
+        .feature-icon { width: 60px; height: 60px; background: #e0e7ff; color: #4338ca; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .feature-text h4 { margin: 0; font-size: 20px; color: #1e293b; }
+        .feature-text p { margin: 5px 0 0; font-size: 15px; color: #475569; line-height: 1.6; }
+
+        @media (max-width: 1024px) {
+            .slide-container { width: 95vw; height: auto; min-height: 100vh; padding: 20px; }
+            .ecosystem-container { grid-template-columns: 1fr; }
+            .security-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: ORG CHART -->
+<div class="slide-container" id="slide1">
+    <h2 class="slide-title">Restaurant Operational Ecosystem | ผังบริหารจัดการ 3 ส่วน</h2>
+    <div class="ecosystem-container">
+        <!-- COLUMN 1: OFFICE -->
+        <div class="tier-stack">
+            <div class="column-header"><h3>สำนักงานใหญ่</h3><p>Office | 本社</p></div>
+            <div class="node node-l6">
+                <span class="level-badge">LVL 6</span><span class="salary-tag">27,000++</span>
+                <span class="lang-en">Operations Director</span>
+                <span class="lang-th">ผู้อำนวยการฝ่ายปฏิบัติการ</span>
+                <span class="lang-jp">運営ディレクター (คุณ)</span>
+                <div class="node-details">วางแผนระบบข้อมูล, สร้าง SOP, คุมต้นทุนและวิเคราะห์ P&L รวม</div>
+            </div>
+            <div class="node node-office">
+                <span class="level-badge">LVL 5</span>
+                <span class="lang-th">ผจก. ฝ่ายบุคคลและจัดซื้อ</span>
+                <span class="lang-jp">人事・購買マネージャー</span>
+            </div>
+            <div class="node node-outsource">
+                <span class="lang-en">Outsource Support</span>
+                <span class="lang-th">บัญชี / การตลาด / กฎหมาย</span>
+                <span class="lang-jp">外部委託パートナー</span>
+                <div class="node-details">ดูแลงานภาษี คอนเทนต์ และสัญญาทางกฎหมาย</div>
+            </div>
+        </div>
+
+        <!-- COLUMN 2: CENTRAL KITCHEN -->
+        <div class="tier-stack">
+            <div class="column-header" style="background: #ef4444;"><h3>ครัวกลาง</h3><p>Central Kitchen | セントラルキッチン</p></div>
+            <div class="node node-l6" style="border-top-color: #ef4444;">
+                <span class="level-badge">LVL 6</span><span class="salary-tag">27,000++</span>
+                <span class="lang-en">Head Chef (CK Manager)</span>
+                <span class="lang-th">หัวหน้าเชฟครัวกลาง</span>
+                <span class="lang-jp">総料理長 (เชฟ 2)</span>
+                <div class="node-details">คุมผลิต Bulk Prep, QC มาตรฐานรสชาติ และบริหารงานขนส่ง</div>
+            </div>
+            <div class="node node-ck">
+                <span class="level-badge">LVL 2-3</span>
+                <span class="lang-th">พนักงานครัวกลาง (Production & Logistics)</span>
+                <span class="lang-jp">CK 調理・配送スタッフ</span>
+                <div class="node-details">ทำหน้าที่ผลิตและจัดส่งวัตถุดิบไปยังสาขาในปัจจุบัน</div>
+            </div>
+            <div class="node node-future">
+                <span class="lang-en">Future Plan: Logistics Team</span>
+                <span class="lang-th">ทีมขนส่งเฉพาะทาง (แผนในอนาคต)</span>
+                <span class="lang-jp">物流専門チーム (将来計画)</span>
+            </div>
+        </div>
+
+        <!-- COLUMN 3: BRANCHES -->
+        <div class="tier-stack">
+            <div class="column-header" style="background: #3b82f6;"><h3>สาขาหน้าร้าน</h3><p>Branches | 店舗</p></div>
+            <div class="node node-branch">
+                <span class="level-badge">LVL 5</span>
+                <span class="lang-th">หัวหน้าสาขา (เชฟ/บริการ)</span>
+                <span class="lang-jp">料理長 / 接客責任者</span>
+                <div class="node-details">ดูแลความเรียบร้อย มาตรฐาน QSC และยอดขายสาขา</div>
+            </div>
+            <div class="node node-branch">
+                <span class="level-badge">LVL 4</span>
+                <span class="lang-th">รองหัวหน้า (Sous Chef / Asst.)</span>
+                <span class="lang-jp">副責任者</span>
+            </div>
+            <div class="node node-branch">
+                <span class="level-badge">LVL 1-3</span>
+                <span class="lang-th">พนักงานประจำและพาร์ทไทม์</span>
+                <span class="lang-jp">一般スタッフ / アルバイト</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 2: SALARY SUMMARY -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Salary & Payroll Summary | สรุปงบประมาณค่าจ้าง</h2>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Level</th>
+                    <th>Grade / Position Group</th>
+                    <th>Base Salary</th>
+                    <th>Count (Est.)</th>
+                    <th>Total Base Payroll</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>L6</strong></td><td>Executive (Director & Head CK)</td><td>27,000</td><td>2</td><td>54,000</td></tr>
+                <tr><td><strong>L5</strong></td><td>Managers (Branch/Service/HQ)</td><td>22,000</td><td>4</td><td>88,000</td></tr>
+                <tr><td><strong>L4</strong></td><td>Supervisors (Sous Chef/Asst.)</td><td>20,000</td><td>4</td><td>80,000</td></tr>
+                <tr><td><strong>L2-3</strong></td><td>Standard Staff (Kitchen/Service)</td><td>18,000</td><td>20</td><td>360,000</td></tr>
+                <tr><td><strong>L1</strong></td><td>Part-time / Support</td><td>15,000 (Avg)</td><td>4</td><td>60,000</td></tr>
+            </tbody>
+        </table>
+        <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
+            <div style="padding: 20px; background: #1e293b; color: white; border-radius: 12px; text-align: right;">
+                <div style="font-size: 14px; opacity: 0.8;">Estimated Grand Total (Monthly)</div>
+                <div style="font-size: 36px; font-weight: 700; color: #fbbf24;">฿ 687,000*</div>
+                <p style="font-size: 11px; opacity: 0.7;">*รวมค่าทักษะภาษาและประมาณการเบื้องต้น</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: OUTSOURCE ANALYSIS -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Outsourcing Analysis | วิเคราะห์การจ้างงานภายนอก</h2>
+    <div class="content-area">
+        <div class="analysis-grid">
+            <div class="analysis-card card-pros">
+                <h3 style="color:#166534;"><i class="fa-solid fa-circle-check"></i> ข้อดี (Pros / メリット)</h3>
+                <ul style="list-style: none; padding: 0; font-size: 16px; line-height: 1.8;">
+                    <li>• <b>Expertise:</b> เข้าถึงมืออาชีพเฉพาะทาง (กฎหมาย/บัญชี) ทันที</li>
+                    <li>• <b>Cost Saving:</b> ลดภาระสวัสดิการพนักงานประจำในส่วนงานสนับสนุน</li>
+                    <li>• <b>Focus on Core:</b> ช่วยให้ทีมในร้านโฟกัสที่รสชาติอาหารและการบริการ</li>
+                </ul>
+            </div>
+            <div class="analysis-card card-cons">
+                <h3 style="color:#991b1b;"><i class="fa-solid fa-circle-xmark"></i> ข้อเสีย (Cons / デメリット)</h3>
+                <ul style="list-style: none; padding: 0; font-size: 16px; line-height: 1.8;">
+                    <li>• <b>Response Time:</b> การสั่งงานด่วนอาจไม่ทันใจเท่าคนใน</li>
+                    <li>• <b>Cultural Gap:</b> คนนอกอาจไม่เข้าใจ DNA ของแบรนด์ลึกซึ้ง</li>
+                    <li>• <b>Security:</b> ต้องทำสัญญา NDA อย่างรัดกุมเพื่อป้องกันสูตรอาหาร</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: SECURITY SLIDE -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Central Data Security | ระบบเซิร์ฟเวอร์กลางโดย Google</h2>
+    <div class="content-area">
+        <div class="security-grid">
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-text">
+                        <h4>Zero Data Leakage (Shared Drives)</h4>
+                        <p><b>ป้องกันข้อมูลรั่วไหล:</b> ตั้งค่าห้ามดาวน์โหลดสูตรลับและไฟล์ต้นทุน (情報漏洩防止)</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-key"></i></div>
+                    <div class="feature-text">
+                        <h4>Tiered Access Control</h4>
+                        <p><b>จำกัดสิทธิ์ตามเลเวล:</b> พนักงานดูได้เฉพาะ SOP แต่เข้าถึงไฟล์บัญชีไม่ได้ (アクセス権限)</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="feature-text">
+                        <h4>Audit Logs</h4>
+                        <p><b>ระบบตรวจสอบย้อนหลัง:</b> ติดตามการเข้าถึงไฟล์และกู้คืนข้อมูลได้ตลอดเวลา (ログ管理)</p>
+                    </div>
+                </div>
+            </div>
+            <div style="background: #f8fafc; border-radius: 12px; padding: 30px; border: 1px solid #e2e8f0;">
+                <h4 style="margin-bottom: 20px;">Why Google Server? (本社のクラウド化)</h4>
+                <p style="font-size: 14px; line-height: 1.8; color: #475569;">
+                    การใช้ Google Workspace (Business Plan) ช่วยให้การขยายสาขาเป็นไปอย่างมีระบบ ข้อมูลสูตรอาหาร (SOP) จะถูกอัปเดตจากศูนย์กลางที่เดียวและกระจายไปยังทุกสาขาทันทีผ่านคลาวด์ ปลอดภัยและเป็นมืออาชีพที่สุดในมาตรฐานสากล
+                </p>
+                <div style="margin-top: 20px; text-align: center; color: #4338ca; font-weight: 700;">
+                    "ความลับของรสชาติ คือทรัพย์สินที่ต้องปกป้อง"
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
